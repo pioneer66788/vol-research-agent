@@ -1,0 +1,24 @@
+{"group":"literal","query":"已实现方差的定义","docs":["rv-basics#1"]}
+{"group":"literal","query":"为什么用 5 分钟采样","docs":["rv-basics#3"]}
+{"group":"literal","query":"波动率聚集和长记忆","docs":["rv-basics#4"]}
+{"group":"literal","query":"隔夜收益率怎么处理","docs":["rv-basics#5"]}
+{"group":"literal","query":"HAR-RV 模型的形式","docs":["har-rv#1"]}
+{"group":"literal","query":"HAR 系数怎么解读","docs":["har-rv#4"]}
+{"group":"literal","query":"Newey-West 标准误的作用","docs":["har-rv#5"]}
+{"group":"literal","query":"QLIKE 的不对称性","docs":["loss-functions#3"]}
+{"group":"literal","query":"MSE 和 QLIKE 结论不一致怎么办","docs":["loss-functions#5"]}
+{"group":"literal","query":"DM 统计量怎么计算","docs":["dm-test#3"]}
+{"group":"literal","query":"嵌套模型能用 DM 检验吗","docs":["dm-test#5"]}
+{"group":"literal","query":"MCS 的淘汰步骤","docs":["mcs#2"]}
+{"group":"paraphrase","query":"一天的波动大小用高频数据怎么量","docs":["rv-basics#1"]}
+{"group":"paraphrase","query":"大跌之后往往接着动荡，这种现象叫什么","docs":["rv-basics#4"]}
+{"group":"paraphrase","query":"昨晚跳空高开要不要算进去","docs":["rv-basics#5"]}
+{"group":"paraphrase","query":"为什么要同时放日频、周频、月频三个变量","docs":["har-rv#1","har-rv#2","har-rv#3"]}
+{"group":"paraphrase","query":"个别暴涨暴跌的日子把误差拉得很高","docs":["loss-functions#1","loss-functions#5"]}
+{"group":"paraphrase","query":"真实波动率看不见，评价还可靠吗","docs":["loss-functions#4"]}
+{"group":"paraphrase","query":"p 值很大是不是说明两个模型一样好","docs":["dm-test#2"]}
+{"group":"paraphrase","query":"样本很少的时候检验容易误判","docs":["dm-test#4"]}
+{"group":"paraphrase","query":"十几个模型一起比该用什么方法","docs":["mcs#1"]}
+{"group":"paraphrase","query":"不小心用了未来的信息","docs":["forecast-evaluation#2"]}
+{"group":"paraphrase","query":"最简单的对照组是什么","docs":["forecast-evaluation#4"]}
+{"group":"paraphrase","query":"预测准了就能赚钱吗","docs":["forecast-evaluation#5"]}

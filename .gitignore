@@ -1,0 +1,14 @@
+# 密钥和本地运行产物，绝不能提交
+.env
+.volagent/
+/reports/
+/data/
+
+__pycache__/
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/

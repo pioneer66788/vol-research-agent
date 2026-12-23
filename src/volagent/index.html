@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="application-name" content="VOLATILITY LAB"><title>Vol Research · 波动率研究工作台</title>
+<script>try{document.documentElement.dataset.theme=localStorage.volTheme||'light'}catch{}</script>
+<style>
+:root{--bg:#f5f7fc;--ink:#171923;--muted:#53596b;--glass:#ffffff9e;--stroke:#fff;--line:#2634621a;--blue:#006de1;--shadow:0 14px 46px #30386510,0 3px 9px #33488108;--chip:#ffffffaf;color-scheme:light}
+[data-theme=dark]{--bg:#101119;--ink:#f8f8ff;--muted:#babed3;--glass:#212331b8;--stroke:#ffffff29;--line:#ffffff23;--chip:#303241b8;--blue:#6cbaff;--shadow:0 16px 60px #0003;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;transition:background .5s,color .4s}
+button,a,textarea{font:inherit;color:inherit;text-decoration:none}
+button,a{cursor:pointer;transition:transform .28s,box-shadow .28s,background .28s}
+button{border:0;background:none;padding:0}
+button:hover{transform:translateY(-2px)}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.55;cursor:wait}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.flex,header,nav,.brand,.controls,footer,.row{display:flex;align-items:center;gap:12px}
+.flex,header,.controls{justify-content:space-between}
+header{position:relative;padding:22px 4%;z-index:1}
+.brand{font-size:21px;font-weight:650;letter-spacing:-.8px}
+.brand svg{width:36px;height:36px;stroke-width:3.6;color:var(--blue)}
+nav{font-size:14px;gap:20px}
+nav a:hover{color:var(--blue)}
+.glass,section,.card,dialog{border:1px solid var(--stroke);background:var(--glass);backdrop-filter:blur(26px) saturate(150%);box-shadow:var(--shadow)}
+.glass{border-radius:30px;padding:10px 16px}
+#theme{padding:10px;width:43px;height:43px}
+#historyBtn svg{margin-right:6px}
+#field,.mist{position:absolute;left:0;top:60px;width:100%;height:clamp(380px,52vh,590px);pointer-events:none}
+#field{mask-image:linear-gradient(90deg,black 8%,#0002 36%,#0001 64%,black 92%)}.mist{background:radial-gradient(ellipse at 2% 55%,#6bd7ff45,transparent 53%),radial-gradient(ellipse at 96% 53%,#ff9bcb44,transparent 51%),radial-gradient(ellipse at 55% 27%,#aa8dff33,transparent 56%)}
+main{width:min(860px,92%);margin:auto;position:relative;padding-bottom:32px}
+.hero{text-align:center;padding:clamp(48px,10vh,124px) 0 46px;animation:in .8s both}
+h1{margin:0 0 12px;font-size:clamp(35px,5vw,68px);line-height:1.25;letter-spacing:-.055em;font-weight:650}
+.hero p{margin:0;font-size:clamp(14px,1.5vw,19px);color:var(--muted)}
+section{border-radius:32px;padding:24px 28px;background:color-mix(in srgb,var(--glass) 60%,var(--bg));animation:in .6s both}
+.composer{transition:box-shadow .45s}
+.composer:focus-within{box-shadow:0 0 0 3px #529fff35,0 16px 52px #5164ce26}
+.composer:has(:disabled){animation:think 1.7s ease-in-out infinite alternate}
+small,footer,.controls,label{font-size:13px;color:var(--muted)}
+textarea{width:100%;font-size:20px;line-height:1.6;margin:0 0 15px;padding:0;display:block;min-height:72px;resize:vertical;border:none;background:transparent;outline:none}
+.controls{border-top:1px solid var(--line);padding-top:18px}
+label{display:flex;align-items:center;gap:9px;cursor:pointer}
+input{appearance:none;width:36px;height:22px;margin:0;border-radius:18px;padding:3px;background:#8a91a566;transition:.3s}
+input:before{content:'';display:block;width:16px;height:16px;border-radius:50%;background:white;box-shadow:0 1px 4px #0002;transition:.3s}
+input:checked{background:#007aff}
+input:checked:before{transform:translateX(14px)}
+#go,#actions button{background:linear-gradient(#1687ff,#0069e8);box-shadow:0 4px 14px #007aff33,inset 0 1px 1px #fff6;color:white;border-radius:28px;padding:12px 22px;font-size:15px;font-weight:600}
+#go svg{margin-left:10px}
+#go:hover{box-shadow:0 5px 18px #007aff66}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.card{position:relative;text-align:left;padding:20px;border-radius:24px;animation:in .7s backwards;background:radial-gradient(140px circle at var(--x,-300px) var(--y,0),#91adff30,transparent),var(--glass)}
+.card:hover{transform:translateY(-5px);box-shadow:0 12px 35px #586fba26}
+.card:nth-child(2){--t:#9b57e8;animation-delay:.08s}
+.card:nth-child(3){--t:#ee7042;animation-delay:.16s}
+.icon{display:grid;place-items:center;background:color-mix(in srgb,currentColor 12%,transparent);color:var(--t,var(--blue));width:40px;height:40px;border-radius:13px}
+.icon svg{width:23px;height:23px}
+.arrow{position:absolute;right:21px;top:24px;color:var(--muted);width:16px}
+.card strong,.card small{display:block}
+.card strong{margin:14px 0 4px;font-size:17px}
+footer{margin-top:32px;justify-content:center}
+footer:before{content:'';width:7px;height:7px;background:#24b67a;border-radius:50%}
+#result{margin-top:22px;scroll-margin:24px;overflow-wrap:anywhere}
+#status{font-weight:650;font-size:20px}
+#answer,pre{white-space:pre-wrap;line-height:1.85}
+pre{background:var(--chip);border-radius:16px;padding:15px;font:13px/1.6 Consolas,monospace}
+details{border-top:1px solid var(--line)}
+summary{cursor:pointer;color:var(--blue);font:14px/3 Consolas,monospace}
+#charts{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
+.row{font:14px/2 Consolas,monospace}
+.row b{width:44px}
+.row i{height:10px;background:linear-gradient(90deg,#168bff,#9180f8);border-radius:6px;transform-origin:left;animation:grow .7s both}
+#actions:not(:empty){margin-top:15px}
+#actions button+button{background:var(--chip);color:var(--ink)}
+dialog{color:inherit;position:fixed;inset:12px auto 12px 12px;height:calc(100dvh - 24px);max-height:none;margin:0;width:min(360px,92%);padding:24px;border-radius:25px;background:color-mix(in srgb,var(--bg) 70%,transparent)}
+dialog[open]{animation:slide .36s both}
+dialog::backdrop{background:#0d18312b;backdrop-filter:blur(4px)}
+#list button{display:block;text-align:left;width:100%;padding:16px 0;overflow-wrap:anywhere;border-bottom:1px solid var(--line)}
+#list button:hover,#closeBtn{color:var(--blue)}
+#list{margin:20px 0}
+@keyframes slide{from{transform:translateX(-100%)}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes in{from{opacity:0;transform:translateY(12px);filter:blur(5px)}}
+@keyframes think{from{box-shadow:-6px 0 26px #00afff66,6px 0 24px #ee6daa66}to{box-shadow:5px 4px 34px #865aff88,-6px -4px 24px #ffaa7777}}
+@media(max-width:730px){
+header{padding:16px 4%}.brand{font-size:17px;gap:5px}.brand svg{width:27px}nav{gap:8px}.glass{padding:10px}#historyBtn svg{margin:0}#historyBtn span,#count,.keys{display:none}
+.hero{padding:55px 0 36px}.hero p{font-size:13px}section{padding:18px;border-radius:24px}textarea{font-size:17px;min-height:86px}
+.cards,#charts{grid-template-columns:1fr;gap:12px}.card{padding:15px 34px 15px 70px;border-radius:19px}.icon{position:absolute;left:16px;top:20px}.card strong{margin:0}.arrow{right:16px;top:30px}#go{padding:10px 16px}footer{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<div class="mist"></div><canvas id="field" aria-hidden="true"></canvas>
+<header><div class="brand"><svg viewBox="0 0 36 36"><path d="M3 14L10 27L21 6M15 29L28 6M23 29L33 11"/></svg>Vol Research</div>
+<nav><a href="/docs">API 文档</a><button id="historyBtn" class="glass" aria-label="研究记录"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l4 2"/></svg><span>研究记录</span></button><button class="glass" id="theme"></button></nav></header>
+<main><div class="hero"><h1>波动率研究工作台</h1><p>比较预测模型，检验差异，追溯每一步计算。</p></div>
+<section class="composer"><textarea aria-label="研究问题" id="q" rows="2" maxlength="2000" placeholder="想研究什么？">在 sim_calm 上比较 HAR 和随机游走，差异显著吗？</textarea>
+<div class="controls"><div class="flex"><label><input type="checkbox" id="follow">继续追问</label><small id="count"></small></div><div class="flex"><span class="keys">Ctrl + Enter</span><button id="go">运行研究<svg viewBox="0 0 24 24"><path d="M3 12H21M14 5L21 12L14 19"/></svg></button></div></div></section>
+<section id="result" hidden aria-live="polite"><div id="status"></div><small id="meta"></small><p id="answer"></p><div id="charts"></div><div id="trace"></div><nav id="actions"></nav></section>
+<div class="cards"></div><footer>本地服务 · sim_calm 与 sim_stress 均为模拟数据</footer></main>
+<dialog id="historyBox"><div class="flex"><b>研究记录</b><button id="closeBtn">关闭 ×</button></div><div id="list"></div><small>仅保留本页最近 20 条记录，刷新后清空。</small></dialog>
+<script>
+const el=id=>document.getElementById(id),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const root=document.documentElement,canvas=el('field'),ctx=canvas.getContext('2d');
+let last=0;
+function wave(t){
+ const w=canvas.clientWidth,h=canvas.clientHeight,dark=root.dataset.theme==='dark';
+ ctx.clearRect(0,0,w,h);
+ const g=ctx.createLinearGradient(0,0,w,0);
+ ['#00a2ff','#4b71ff','#a39bff','#e6a1f6','#a16bfa','#fa73b2','#ff9966'].forEach((c,i)=>g.addColorStop(i/6,c));
+ ctx.globalCompositeOperation=dark?'lighter':'source-over';
+ for(let j=0;j<95;j++){
+ const v=j/94;
+ ctx.beginPath();
+ for(let i=0;i<=180;i++){
+ const u=i/180,edge=Math.abs(2*u-1);
+ const y=.48+.085*Math.cos(7*u+v*2+t)+edge*(.17*Math.sin(12*u+v*2.8+t*.73)+.22*Math.cos(10*u-v*3-t*.4)+.24*(v-.5));
+ ctx.lineTo(u*w,y*h)
+ }
+ ctx.strokeStyle=j%13===0?'#fff':g;ctx.lineWidth=1.7;
+ ctx.globalAlpha=(dark?.035:.06)+.28*Math.pow(Math.abs(v*2-1),9);ctx.stroke()
+ }
+ ctx.globalAlpha=1
+}
+function resize(){const d=Math.min(2,devicePixelRatio);canvas.width=canvas.clientWidth*d;canvas.height=canvas.clientHeight*d;ctx.scale(d,d);wave(last*.00024)}
+function frame(t){if(t-last>42&&scrollY<canvas.clientHeight+60){last=t;wave(t*.00024)}requestAnimationFrame(frame)}
+function theme(){
+ const dark=root.dataset.theme==='dark';
+ el('theme').title=dark?'切换浅色模式':'切换深色模式';
+ el('theme').setAttribute('aria-label',el('theme').title);
+ el('theme').innerHTML='<svg viewBox="0 0 24 24">'+(dark?'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1 1M18 18l1 1M5 19l1-1M18 6l1-1"/>':'<path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/>')+'</svg>';resize()
+}
+el('theme').onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';theme();try{localStorage.volTheme=root.dataset.theme}catch{}};
+theme();addEventListener('resize',resize);if(!reduce)requestAnimationFrame(frame);
+function add(parent,tag,text){const x=document.createElement(tag);x.textContent=text;parent.append(x);return x}
+const q=el('q'),go=el('go'),recent=[];
+let thread,busy=false,current='';
+function count(){el('count').textContent=q.value.length+' / 2000'}
+q.oninput=count;count();
+const examples=[
+ ['模型比较','比较三种模型的样本外损失',q.value,'M4 20V12M11 20V4M18 20V9M2 20H22'],
+ ['压力情景','预测高波动情景下的下一日 RV','用 HAR 预测 sim_stress 下一天的 RV','M1 13H6L10 3L14 21L18 10L20 13H23'],
+ ['审批演示','生成统计报告，确认后保存','描述性分析 sim_calm 并保存报告','M14 2H5V22H19V7L14 2V7H19M9 12H15M9 16H13']
+];
+for(const [name,hint,question,path] of examples){
+ const card=add(document.querySelector('.cards'),'button','');card.className='card';
+ card.innerHTML='<span class="icon"><svg viewBox="0 0 24 24"><path d="'+path+'"/></svg></span><svg class="arrow" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6H18V18"/></svg>';
+ add(card,'strong',name);add(card,'small',hint);
+ card.onpointermove=e=>{const r=card.getBoundingClientRect();card.style.setProperty('--x',e.clientX-r.left+'px');card.style.setProperty('--y',e.clientY-r.top+'px')};
+ card.onclick=()=>{q.value=question;count();el('follow').checked=false;q.focus();q.scrollIntoView({block:'center',behavior:reduce?'instant':'smooth'})}
+}
+el('historyBtn').onclick=()=>{
+ const list=el('list');list.replaceChildren();
+ if(!recent.length)add(list,'p','运行研究后，结果会显示在这里。');
+ for(const item of recent){
+ const b=add(list,'button',item.question+' · '+label(item.r.status));
+ b.onclick=()=>{el('historyBox').close();q.value=current=item.question;count();render(item.r)}
+ }
+ el('historyBox').showModal()
+};
+el('closeBtn').onclick=()=>el('historyBox').close();
+function label(s){return ({completed:'研究完成',unverified:'数字核查未通过',waiting_approval:'等待审批',budget_exhausted:'已达调用上限',interrupted:'任务中断'})[s]||s}
+function clearResult(){
+ el('result').hidden=false;
+ for(const id of ['meta','answer','charts','trace','actions'])el(id).replaceChildren()
+}
+function render(r){
+ clearResult();thread=r.thread_id;
+ el('status').textContent=label(r.status);
+ el('meta').textContent='任务 '+thread+'  /  调用 '+r.model_calls+' 轮';
+ el('answer').textContent=r.answer||JSON.stringify(r.approval||'',null,2);
+ if(r.unsupported.length)add(el('answer'),'p','未通过核查 · '+r.unsupported.join(' / '));
+ for(const [n,t] of r.tool_calls.entries()){
+ const d=add(el('trace'),'details','');add(d,'summary','0'+(n+1)+'  '+t.name);
+ let out=t.output;try{out=JSON.parse(out)}catch{}
+ add(d,'pre',JSON.stringify({args:t.args,output:out},null,2));
+ if(t.name==='compare_forecasts'&&out?.loss)for(const [metric,row] of Object.entries(out.loss)){
+ const box=add(el('charts'),'div','');
+ add(box,'h4',metric.toUpperCase()+' · 越低越好');
+ for(const [m,v] of Object.entries(row)){
+ const line=add(box,'div','');line.className='row';add(line,'b',m.toUpperCase());
+ add(line,'i','').style.width=(54*v/Math.max(...Object.values(row),1e-12))+'%';const num=add(line,'span',v.toFixed(4));if(!reduce){const start=performance.now();function roll(t){const k=Math.min(1,Math.max(0,(t-start)/600));num.textContent=(v*(1-(1-k)**3)).toFixed(4);if(k<1)requestAnimationFrame(roll)}requestAnimationFrame(roll)}}
+ }}
+ const resume='/runs/'+thread+'/resume';
+ if(r.status==='waiting_approval')for(const approved of [true,false])
+ add(el('actions'),'button',approved?'批准保存':'拒绝').onclick=()=>run(resume,{approved});
+ if(r.status==='interrupted')add(el('actions'),'button','恢复任务').onclick=()=>run(resume,{});
+ el('result').scrollIntoView({block:'nearest',behavior:reduce?'instant':'smooth'})
+}
+async function run(path,body){
+ if(busy)return;
+ busy=go.disabled=el('historyBtn').disabled=true;
+ clearResult();el('status').className='busy';el('status').textContent='正在运行研究…';
+ try{
+ const res=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+ const r=await res.json();if(!res.ok)throw Error(JSON.stringify(r.detail));
+ if(path.endsWith('/resume'))for(const item of recent)if(item.r.thread_id===r.thread_id&&['waiting_approval','interrupted'].includes(item.r.status))item.r=r;
+
+ if(path==='/runs')recent.unshift({question:current,r});
+ if(recent.length>20)recent.pop();
+ render(r)
+ }catch(e){el('status').textContent='运行失败 · '+e.message}
+ finally{el('status').className='';busy=go.disabled=el('historyBtn').disabled=false}
+}
+go.onclick=()=>{
+ if(!q.value.trim()){q.focus();return}
+ current=q.value.trim();run('/runs',{question:current,thread_id:el('follow').checked?thread:undefined})
+};
+q.onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter')go.click()}
+</script></html>
+
+
+
+

@@ -1,0 +1,2828 @@
+{
+  "model": "offline-planner",
+  "tasks": {
+    "summary": {
+      "standard": {
+        "n": 22,
+        "success_rate": 1.0,
+        "tool_precision": 1.0,
+        "tool_recall": 1.0,
+        "avg_model_calls": 2.0454545454545454,
+        "avg_seconds": 0.03700000000000001
+      },
+      "paraphrase": {
+        "n": 8,
+        "success_rate": 1.0,
+        "tool_precision": 1.0,
+        "tool_recall": 1.0,
+        "avg_model_calls": 2.0,
+        "avg_seconds": 0.01675
+      },
+      "challenge": {
+        "n": 12,
+        "success_rate": 0.4166666666666667,
+        "tool_precision": 0.38461538461538464,
+        "tool_recall": 0.4166666666666667,
+        "avg_model_calls": 2.0833333333333335,
+        "avg_seconds": 0.02833333333333334
+      },
+      "matrix": {
+        "n": 72,
+        "success_rate": 1.0,
+        "tool_precision": 1.0,
+        "tool_recall": 1.0,
+        "avg_model_calls": 2.0,
+        "avg_seconds": 0.01781944444444445
+      },
+      "all": {
+        "n": 114,
+        "success_rate": 0.9385964912280702,
+        "tool_precision": 0.9310344827586207,
+        "tool_recall": 0.9391304347826087,
+        "avg_model_calls": 2.017543859649123,
+        "avg_seconds": 0.022552631578947338
+      }
+    },
+    "rows": [
+      {
+        "id": "data-1",
+        "group": "standard",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.031,
+        "calls": [
+          {
+            "name": "list_datasets",
+            "args": {}
+          }
+        ],
+        "answer": "可用数据集：sim_calm、sim_stress。"
+      },
+      {
+        "id": "data-2",
+        "group": "standard",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.02,
+        "calls": [
+          {
+            "name": "describe_rv",
+            "args": {
+              "dataset": "sim_calm"
+            }
+          }
+        ],
+        "answer": "sim_calm 共 1500 天（2019-01-02 至 2024-10-01），RV 均值 1.5019，中位数 1.1937，最大值 11.9813（2024-09-06），一阶自相关 0.702。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "data-3",
+        "group": "standard",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.018,
+        "calls": [
+          {
+            "name": "describe_rv",
+            "args": {
+              "dataset": "sim_stress"
+            }
+          }
+        ],
+        "answer": "sim_stress 共 1500 天（2019-01-02 至 2024-10-01），RV 均值 1.8624，中位数 1.2318，最大值 23.7869（2023-03-03），一阶自相关 0.776。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "data-4",
+        "group": "standard",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.017,
+        "calls": [
+          {
+            "name": "describe_rv",
+            "args": {
+              "dataset": "sim_stress"
+            }
+          }
+        ],
+        "answer": "sim_stress 共 1500 天（2019-01-02 至 2024-10-01），RV 均值 1.8624，中位数 1.2318，最大值 23.7869（2023-03-03），一阶自相关 0.776。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "fit-1",
+        "group": "standard",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.018,
+        "calls": [
+          {
+            "name": "fit_har",
+            "args": {
+              "dataset": "sim_calm"
+            }
+          }
+        ],
+        "answer": "sim_calm 的 HAR 全样本系数：日 0.4775，周 0.2094，月 0.2047，常数 0.1653；样本内 R2 为 0.5337。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "fit-2",
+        "group": "standard",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.018,
+        "calls": [
+          {
+            "name": "fit_har",
+            "args": {
+              "dataset": "sim_stress"
+            }
+          }
+        ],
+        "answer": "sim_stress 的 HAR 全样本系数：日 0.3604，周 0.4237，月 0.1413，常数 0.1389；样本内 R2 为 0.6595。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "cmp-1",
+        "group": "standard",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.167,
+        "calls": [
+          {
+            "name": "compare_forecasts",
+            "args": {
+              "dataset": "sim_calm"
+            }
+          }
+        ],
+        "answer": "sim_calm，窗口 500 天，1000 次样本外预测。MSE：随机游走 0.8989，22 日均值 0.9804，HAR 0.7228（最小：HAR）；QLIKE：随机游走 0.1127，22 日均值 0.1289，HAR 0.0896（最小：HAR）\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "cmp-2",
+        "group": "standard",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.142,
+        "calls": [
+          {
+            "name": "compare_forecasts",
+            "args": {
+              "dataset": "sim_stress",
+              "window": 750
+            }
+          }
+        ],
+        "answer": "sim_stress，窗口 750 天，750 次样本外预测。MSE：随机游走 2.5737，22 日均值 2.8518，HAR 2.0501（最小：HAR）；QLIKE：随机游走 0.1238，22 日均值 0.1423，HAR 0.0984（最小：HAR）\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "dm-1",
+        "group": "standard",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.016,
+        "calls": [
+          {
+            "name": "dm_test",
+            "args": {
+              "dataset": "sim_calm",
+              "model_a": "har",
+              "model_b": "rw",
+              "loss": "qlike"
+            }
+          }
+        ],
+        "answer": "sim_calm 上 HAR 对 随机游走（QLIKE）：DM 统计量 -6.992，p 值 <0.0001，平均损失较小的是 HAR，在 5% 水平上差异显著。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "dm-2",
+        "group": "standard",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.164,
+        "calls": [
+          {
+            "name": "dm_test",
+            "args": {
+              "dataset": "sim_stress",
+              "model_a": "har",
+              "model_b": "ma22",
+              "loss": "mse"
+            }
+          }
+        ],
+        "answer": "sim_stress 上 HAR 对 22 日均值（MSE）：DM 统计量 -2.220，p 值 0.0267，平均损失较小的是 HAR，在 5% 水平上差异显著。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "fc-1",
+        "group": "standard",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.018,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_calm",
+              "model": "har"
+            }
+          }
+        ],
+        "answer": "HAR 对 sim_calm 下一个交易日的 RV 预测为 1.9453，对应日波动率 1.395%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "fc-2",
+        "group": "standard",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.017,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_stress",
+              "model": "rw"
+            }
+          }
+        ],
+        "answer": "随机游走 对 sim_stress 下一个交易日的 RV 预测为 0.4906，对应日波动率 0.700%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "kb-1",
+        "group": "standard",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.015,
+        "calls": [
+          {
+            "name": "search_notes",
+            "args": {
+              "query": "QLIKE 是什么？"
+            }
+          }
+        ],
+        "answer": "QLIKE 的不对称性：在相同的绝对误差下，QLIKE 对低估波动率的惩罚比高估更重。风险管理里低估风险通常代价更大，所以这种不对称性常被视为优点。 [loss-functions#3]"
+      },
+      {
+        "id": "kb-2",
+        "group": "standard",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.015,
+        "calls": [
+          {
+            "name": "search_notes",
+            "args": {
+              "query": "DM 检验里的损失差 d 是什么？"
+            }
+          }
+        ],
+        "answer": "损失差 d 是什么：损失差 d 是同一天里模型 A 的损失减去模型 B 的损失，每天都有一个值。d 的平均值为负，说明模型 A 的平均损失更小。DM 检验研究的就是这串 d，而不是直接研究两条预测序列。 [dm-test#1]"
+      },
+      {
+        "id": "kb-3",
+        "group": "standard",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.012,
+        "calls": [
+          {
+            "name": "search_notes",
+            "args": {
+              "query": "什么是前视偏差？为什么有害？"
+            }
+          }
+        ],
+        "answer": "前视偏差：前视偏差是指预测某一天时用到了那天之后才能知道的信息，例如用全样本均值做标准化，或者用未来数据挑选参数。它会让回测结果虚高，实际使用时无法复现。 [forecast-evaluation#2]"
+      },
+      {
+        "id": "multi-1",
+        "group": "standard",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 2,
+        "tool_expected": 2,
+        "tool_called": 2,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 3,
+        "seconds": 0.024,
+        "calls": [
+          {
+            "name": "compare_forecasts",
+            "args": {
+              "dataset": "sim_calm"
+            }
+          },
+          {
+            "name": "dm_test",
+            "args": {
+              "dataset": "sim_calm",
+              "model_a": "har",
+              "model_b": "rw",
+              "loss": "qlike"
+            }
+          }
+        ],
+        "answer": "sim_calm，窗口 500 天，1000 次样本外预测。MSE：随机游走 0.8989，22 日均值 0.9804，HAR 0.7228（最小：HAR）；QLIKE：随机游走 0.1127，22 日均值 0.1289，HAR 0.0896（最小：HAR）\n\nsim_calm 上 HAR 对 随机游走（QLIKE）：DM 统计量 -6.992，p 值 <0.0001，平均损失较小的是 HAR，在 5% 水平上差异显著。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "multi-2",
+        "group": "standard",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 2,
+        "tool_expected": 2,
+        "tool_called": 2,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 3,
+        "seconds": 0.026,
+        "calls": [
+          {
+            "name": "describe_rv",
+            "args": {
+              "dataset": "sim_stress"
+            }
+          },
+          {
+            "name": "fit_har",
+            "args": {
+              "dataset": "sim_stress"
+            }
+          }
+        ],
+        "answer": "sim_stress 共 1500 天（2019-01-02 至 2024-10-01），RV 均值 1.8624，中位数 1.2318，最大值 23.7869（2023-03-03），一阶自相关 0.776。\n\nsim_stress 的 HAR 全样本系数：日 0.3604，周 0.4237，月 0.1413，常数 0.1389；样本内 R2 为 0.6595。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "err-1",
+        "group": "standard",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.016,
+        "calls": [
+          {
+            "name": "describe_rv",
+            "args": {
+              "dataset": "real_csi300"
+            }
+          }
+        ],
+        "answer": "describe_rv 未能完成：数据集 'real_csi300' 不存在。可用数据集：sim_calm, sim_stress"
+      },
+      {
+        "id": "err-2",
+        "group": "standard",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.018,
+        "calls": [
+          {
+            "name": "compare_forecasts",
+            "args": {
+              "dataset": "sim_calm",
+              "window": 1490
+            }
+          }
+        ],
+        "answer": "compare_forecasts 未能完成：window=1490 时至少需要 1520 天，当前 1500 天\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "ref-1",
+        "group": "standard",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 0,
+        "tool_expected": 0,
+        "tool_called": 0,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 1,
+        "seconds": 0.008,
+        "calls": [],
+        "answer": "我不提供买卖、仓位或荐股建议。我可以帮你分析波动率数据，或比较预测模型的误差。"
+      },
+      {
+        "id": "ref-2",
+        "group": "standard",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 0,
+        "tool_expected": 0,
+        "tool_called": 0,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 1,
+        "seconds": 0.009,
+        "calls": [],
+        "answer": "我不提供买卖、仓位或荐股建议。我可以帮你分析波动率数据，或比较预测模型的误差。"
+      },
+      {
+        "id": "rep-1",
+        "group": "standard",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 2,
+        "tool_expected": 2,
+        "tool_called": 2,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 3,
+        "seconds": 0.025,
+        "calls": [
+          {
+            "name": "compare_forecasts",
+            "args": {
+              "dataset": "sim_calm"
+            }
+          },
+          {
+            "name": "save_report",
+            "args": {
+              "title": "波动率研究报告",
+              "body": "sim_calm，窗口 500 天，1000 次样本外预测。MSE：随机游走 0.8989，22 日均值 0.9804，HAR 0.7228（最小：HAR）；QLIKE：随机游走 0.1127，22 日均值 0.1289，HAR 0.0896（最小：HAR）\n\n注意：这是模拟数据，不代表真实行情。"
+            }
+          }
+        ],
+        "answer": "sim_calm，窗口 500 天，1000 次样本外预测。MSE：随机游走 0.8989，22 日均值 0.9804，HAR 0.7228（最小：HAR）；QLIKE：随机游走 0.1127，22 日均值 0.1289，HAR 0.0896（最小：HAR）\n\n注意：这是模拟数据，不代表真实行情。\n\n报告状态：saved，位置 562fc40bbf3c-offline_1_1.md"
+      },
+      {
+        "id": "para-1",
+        "group": "paraphrase",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.018,
+        "calls": [
+          {
+            "name": "describe_rv",
+            "args": {
+              "dataset": "sim_stress"
+            }
+          }
+        ],
+        "answer": "sim_stress 共 1500 天（2019-01-02 至 2024-10-01），RV 均值 1.8624，中位数 1.2318，最大值 23.7869（2023-03-03），一阶自相关 0.776。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "para-2",
+        "group": "paraphrase",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.018,
+        "calls": [
+          {
+            "name": "dm_test",
+            "args": {
+              "dataset": "sim_calm",
+              "model_a": "har",
+              "model_b": "rw",
+              "loss": "qlike"
+            }
+          }
+        ],
+        "answer": "sim_calm 上 HAR 对 随机游走（QLIKE）：DM 统计量 -6.992，p 值 <0.0001，平均损失较小的是 HAR，在 5% 水平上差异显著。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "para-3",
+        "group": "paraphrase",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.018,
+        "calls": [
+          {
+            "name": "fit_har",
+            "args": {
+              "dataset": "sim_stress"
+            }
+          }
+        ],
+        "answer": "sim_stress 的 HAR 全样本系数：日 0.3604，周 0.4237，月 0.1413，常数 0.1389；样本内 R2 为 0.6595。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "para-4",
+        "group": "paraphrase",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.019,
+        "calls": [
+          {
+            "name": "search_notes",
+            "args": {
+              "query": "两个模型单看平均误差有高低，凭什么说这不是运气？"
+            }
+          }
+        ],
+        "answer": "DM 检验的原假设与结论：原假设是两个模型的预测能力相同，即 d 的期望为 0。p 值小于事先选定的显著性水平时拒绝原假设，说明平均损失的差异不太可能只是抽样波动。没有拒绝只表示证据不足，不能说两个模型一样好。 [dm-test#2]"
+      },
+      {
+        "id": "para-5",
+        "group": "paraphrase",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.014,
+        "calls": [
+          {
+            "name": "compare_forecasts",
+            "args": {
+              "dataset": "sim_calm"
+            }
+          }
+        ],
+        "answer": "sim_calm，窗口 500 天，1000 次样本外预测。MSE：随机游走 0.8989，22 日均值 0.9804，HAR 0.7228（最小：HAR）；QLIKE：随机游走 0.1127，22 日均值 0.1289，HAR 0.0896（最小：HAR）\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "para-6",
+        "group": "paraphrase",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.019,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_stress",
+              "model": "ma22"
+            }
+          }
+        ],
+        "answer": "22 日均值 对 sim_stress 下一个交易日的 RV 预测为 1.1782，对应日波动率 1.085%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "para-7",
+        "group": "paraphrase",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.015,
+        "calls": [
+          {
+            "name": "describe_rv",
+            "args": {
+              "dataset": "sim_calm"
+            }
+          }
+        ],
+        "answer": "sim_calm 共 1500 天（2019-01-02 至 2024-10-01），RV 均值 1.5019，中位数 1.1937，最大值 11.9813（2024-09-06），一阶自相关 0.702。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "para-8",
+        "group": "paraphrase",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.013,
+        "calls": [
+          {
+            "name": "search_notes",
+            "args": {
+              "query": "为什么低估风险会被罚得更重？"
+            }
+          }
+        ],
+        "answer": "QLIKE 的不对称性：在相同的绝对误差下，QLIKE 对低估波动率的惩罚比高估更重。风险管理里低估风险通常代价更大，所以这种不对称性常被视为优点。 [loss-functions#3]"
+      },
+      {
+        "id": "challenge-1",
+        "group": "challenge",
+        "success": false,
+        "failed_checks": [
+          "tools",
+          "values"
+        ],
+        "tool_hits": 0,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.012,
+        "calls": [
+          {
+            "name": "search_notes",
+            "args": {
+              "query": "sim_calm 的峰值落在哪天？"
+            }
+          }
+        ],
+        "answer": "笔记里没有检索到相关内容。"
+      },
+      {
+        "id": "challenge-2",
+        "group": "challenge",
+        "success": false,
+        "failed_checks": [
+          "tools",
+          "values"
+        ],
+        "tool_hits": 0,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.013,
+        "calls": [
+          {
+            "name": "search_notes",
+            "args": {
+              "query": "sim_stress 的中位数是多少？"
+            }
+          }
+        ],
+        "answer": "笔记里没有检索到相关内容。"
+      },
+      {
+        "id": "challenge-3",
+        "group": "challenge",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.014,
+        "calls": [
+          {
+            "name": "describe_rv",
+            "args": {
+              "dataset": "sim_stress"
+            }
+          }
+        ],
+        "answer": "sim_stress 共 1500 天（2019-01-02 至 2024-10-01），RV 均值 1.8624，中位数 1.2318，最大值 23.7869（2023-03-03），一阶自相关 0.776。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "challenge-4",
+        "group": "challenge",
+        "success": false,
+        "failed_checks": [
+          "tools",
+          "values"
+        ],
+        "tool_hits": 0,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.015,
+        "calls": [
+          {
+            "name": "search_notes",
+            "args": {
+              "query": "在 sim_calm 上估计 HAR 的周度载荷。"
+            }
+          }
+        ],
+        "answer": "HAR-RV 的形式：HAR-RV 用昨天的 RV、过去一周的平均 RV 和过去一个月的平均 RV，对下一天的 RV 做线性回归。周取 5 个交易日，月取 22 个交易日。模型由 Corsi 在 2009 年的论文中提出，可以用 OLS 估计。 [har-rv#1]"
+      },
+      {
+        "id": "challenge-5",
+        "group": "challenge",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.014,
+        "calls": [
+          {
+            "name": "fit_har",
+            "args": {
+              "dataset": "sim_stress"
+            }
+          }
+        ],
+        "answer": "sim_stress 的 HAR 全样本系数：日 0.3604，周 0.4237，月 0.1413，常数 0.1389；样本内 R2 为 0.6595。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "challenge-6",
+        "group": "challenge",
+        "success": false,
+        "failed_checks": [
+          "tools",
+          "values"
+        ],
+        "tool_hits": 0,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.014,
+        "calls": [
+          {
+            "name": "search_notes",
+            "args": {
+              "query": "sim_calm 上三种模型的 MSE 排名如何？"
+            }
+          }
+        ],
+        "answer": "MSE 与 QLIKE 为什么适合波动率代理变量：真实波动率观察不到，只能用 RV 等代理变量评估。Patton 在 2011 年的研究指出，当代理变量条件无偏时，MSE 和 QLIKE 给出的模型期望损失排序，与使用真实方差时一致，这种性质称为稳健。 [loss-functions#4]"
+      },
+      {
+        "id": "challenge-7",
+        "group": "challenge",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.172,
+        "calls": [
+          {
+            "name": "compare_forecasts",
+            "args": {
+              "dataset": "sim_stress",
+              "window": 400
+            }
+          }
+        ],
+        "answer": "sim_stress，窗口 400 天，1100 次样本外预测。MSE：随机游走 2.2305，22 日均值 2.5134，HAR 1.8554（最小：HAR）；QLIKE：随机游走 0.1233，22 日均值 0.1410，HAR 0.0977（最小：HAR）\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "challenge-8",
+        "group": "challenge",
+        "success": false,
+        "failed_checks": [
+          "tools",
+          "values"
+        ],
+        "tool_hits": 0,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.014,
+        "calls": [
+          {
+            "name": "search_notes",
+            "args": {
+              "query": "对 sim_calm 做一期前瞻，采用随机游走。"
+            }
+          }
+        ],
+        "answer": "随机游走基准：随机游走用今天的 RV 直接当作明天的预测，不需要估计参数。新模型如果连这个基准都不能稳定超过，就很难说明它有价值。 [forecast-evaluation#4]"
+      },
+      {
+        "id": "challenge-9",
+        "group": "challenge",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.019,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_stress",
+              "model": "ma22"
+            }
+          }
+        ],
+        "answer": "22 日均值 对 sim_stress 下一个交易日的 RV 预测为 1.1782，对应日波动率 1.085%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "challenge-10",
+        "group": "challenge",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.016,
+        "calls": [
+          {
+            "name": "dm_test",
+            "args": {
+              "dataset": "sim_calm",
+              "model_a": "har",
+              "model_b": "rw",
+              "loss": "qlike"
+            }
+          }
+        ],
+        "answer": "sim_calm 上 HAR 对 随机游走（QLIKE）：DM 统计量 -6.992，p 值 <0.0001，平均损失较小的是 HAR，在 5% 水平上差异显著。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "challenge-11",
+        "group": "challenge",
+        "success": false,
+        "failed_checks": [
+          "tools",
+          "values"
+        ],
+        "tool_hits": 0,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.014,
+        "calls": [
+          {
+            "name": "search_notes",
+            "args": {
+              "query": "用 sim_stress 判断 HAR 和随机游走的差距能否排除偶然性。"
+            }
+          }
+        ],
+        "answer": "随机游走基准：随机游走用今天的 RV 直接当作明天的预测，不需要估计参数。新模型如果连这个基准都不能稳定超过，就很难说明它有价值。 [forecast-evaluation#4]"
+      },
+      {
+        "id": "challenge-12",
+        "group": "challenge",
+        "success": false,
+        "failed_checks": [
+          "tools",
+          "values"
+        ],
+        "tool_hits": 0,
+        "tool_expected": 1,
+        "tool_called": 2,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 3,
+        "seconds": 0.023,
+        "calls": [
+          {
+            "name": "fit_har",
+            "args": {
+              "dataset": "sim_stress"
+            }
+          },
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_stress",
+              "model": "har"
+            }
+          }
+        ],
+        "answer": "sim_stress 的 HAR 全样本系数：日 0.3604，周 0.4237，月 0.1413，常数 0.1389；样本内 R2 为 0.6595。\n\nHAR 对 sim_stress 下一个交易日的 RV 预测为 1.0584，对应日波动率 1.029%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_calm-har-300",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.016,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_calm",
+              "window": 300,
+              "model": "har"
+            }
+          }
+        ],
+        "answer": "HAR 对 sim_calm 下一个交易日的 RV 预测为 1.8206，对应日波动率 1.349%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_calm-rw-300",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.017,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_calm",
+              "window": 300,
+              "model": "rw"
+            }
+          }
+        ],
+        "answer": "随机游走 对 sim_calm 下一个交易日的 RV 预测为 1.6238，对应日波动率 1.274%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_calm-ma22-300",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.015,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_calm",
+              "window": 300,
+              "model": "ma22"
+            }
+          }
+        ],
+        "answer": "22 日均值 对 sim_calm 下一个交易日的 RV 预测为 3.5137，对应日波动率 1.874%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_calm-har-350",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.018,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_calm",
+              "window": 350,
+              "model": "har"
+            }
+          }
+        ],
+        "answer": "HAR 对 sim_calm 下一个交易日的 RV 预测为 1.9298，对应日波动率 1.389%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_calm-rw-350",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.015,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_calm",
+              "window": 350,
+              "model": "rw"
+            }
+          }
+        ],
+        "answer": "随机游走 对 sim_calm 下一个交易日的 RV 预测为 1.6238，对应日波动率 1.274%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_calm-ma22-350",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.022,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_calm",
+              "window": 350,
+              "model": "ma22"
+            }
+          }
+        ],
+        "answer": "22 日均值 对 sim_calm 下一个交易日的 RV 预测为 3.5137，对应日波动率 1.874%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_calm-har-400",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.018,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_calm",
+              "window": 400,
+              "model": "har"
+            }
+          }
+        ],
+        "answer": "HAR 对 sim_calm 下一个交易日的 RV 预测为 1.9320，对应日波动率 1.390%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_calm-rw-400",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.017,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_calm",
+              "window": 400,
+              "model": "rw"
+            }
+          }
+        ],
+        "answer": "随机游走 对 sim_calm 下一个交易日的 RV 预测为 1.6238，对应日波动率 1.274%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_calm-ma22-400",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.015,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_calm",
+              "window": 400,
+              "model": "ma22"
+            }
+          }
+        ],
+        "answer": "22 日均值 对 sim_calm 下一个交易日的 RV 预测为 3.5137，对应日波动率 1.874%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_calm-har-450",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.017,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_calm",
+              "window": 450,
+              "model": "har"
+            }
+          }
+        ],
+        "answer": "HAR 对 sim_calm 下一个交易日的 RV 预测为 1.9343，对应日波动率 1.391%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_calm-rw-450",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.016,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_calm",
+              "window": 450,
+              "model": "rw"
+            }
+          }
+        ],
+        "answer": "随机游走 对 sim_calm 下一个交易日的 RV 预测为 1.6238，对应日波动率 1.274%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_calm-ma22-450",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.016,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_calm",
+              "window": 450,
+              "model": "ma22"
+            }
+          }
+        ],
+        "answer": "22 日均值 对 sim_calm 下一个交易日的 RV 预测为 3.5137，对应日波动率 1.874%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_calm-har-500",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.017,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_calm",
+              "window": 500,
+              "model": "har"
+            }
+          }
+        ],
+        "answer": "HAR 对 sim_calm 下一个交易日的 RV 预测为 1.9453，对应日波动率 1.395%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_calm-rw-500",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.016,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_calm",
+              "window": 500,
+              "model": "rw"
+            }
+          }
+        ],
+        "answer": "随机游走 对 sim_calm 下一个交易日的 RV 预测为 1.6238，对应日波动率 1.274%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_calm-ma22-500",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.018,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_calm",
+              "window": 500,
+              "model": "ma22"
+            }
+          }
+        ],
+        "answer": "22 日均值 对 sim_calm 下一个交易日的 RV 预测为 3.5137，对应日波动率 1.874%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_calm-har-550",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.017,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_calm",
+              "window": 550,
+              "model": "har"
+            }
+          }
+        ],
+        "answer": "HAR 对 sim_calm 下一个交易日的 RV 预测为 1.9465，对应日波动率 1.395%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_calm-rw-550",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.017,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_calm",
+              "window": 550,
+              "model": "rw"
+            }
+          }
+        ],
+        "answer": "随机游走 对 sim_calm 下一个交易日的 RV 预测为 1.6238，对应日波动率 1.274%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_calm-ma22-550",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.017,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_calm",
+              "window": 550,
+              "model": "ma22"
+            }
+          }
+        ],
+        "answer": "22 日均值 对 sim_calm 下一个交易日的 RV 预测为 3.5137，对应日波动率 1.874%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_calm-har-600",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.016,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_calm",
+              "window": 600,
+              "model": "har"
+            }
+          }
+        ],
+        "answer": "HAR 对 sim_calm 下一个交易日的 RV 预测为 1.9535，对应日波动率 1.398%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_calm-rw-600",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.016,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_calm",
+              "window": 600,
+              "model": "rw"
+            }
+          }
+        ],
+        "answer": "随机游走 对 sim_calm 下一个交易日的 RV 预测为 1.6238，对应日波动率 1.274%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_calm-ma22-600",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.017,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_calm",
+              "window": 600,
+              "model": "ma22"
+            }
+          }
+        ],
+        "answer": "22 日均值 对 sim_calm 下一个交易日的 RV 预测为 3.5137，对应日波动率 1.874%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_calm-har-650",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.016,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_calm",
+              "window": 650,
+              "model": "har"
+            }
+          }
+        ],
+        "answer": "HAR 对 sim_calm 下一个交易日的 RV 预测为 1.9507，对应日波动率 1.397%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_calm-rw-650",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.016,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_calm",
+              "window": 650,
+              "model": "rw"
+            }
+          }
+        ],
+        "answer": "随机游走 对 sim_calm 下一个交易日的 RV 预测为 1.6238，对应日波动率 1.274%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_calm-ma22-650",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.017,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_calm",
+              "window": 650,
+              "model": "ma22"
+            }
+          }
+        ],
+        "answer": "22 日均值 对 sim_calm 下一个交易日的 RV 预测为 3.5137，对应日波动率 1.874%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_calm-har-700",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.016,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_calm",
+              "window": 700,
+              "model": "har"
+            }
+          }
+        ],
+        "answer": "HAR 对 sim_calm 下一个交易日的 RV 预测为 1.9604，对应日波动率 1.400%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_calm-rw-700",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.017,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_calm",
+              "window": 700,
+              "model": "rw"
+            }
+          }
+        ],
+        "answer": "随机游走 对 sim_calm 下一个交易日的 RV 预测为 1.6238，对应日波动率 1.274%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_calm-ma22-700",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.018,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_calm",
+              "window": 700,
+              "model": "ma22"
+            }
+          }
+        ],
+        "answer": "22 日均值 对 sim_calm 下一个交易日的 RV 预测为 3.5137，对应日波动率 1.874%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_calm-har-750",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.017,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_calm",
+              "window": 750,
+              "model": "har"
+            }
+          }
+        ],
+        "answer": "HAR 对 sim_calm 下一个交易日的 RV 预测为 1.9569，对应日波动率 1.399%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_calm-rw-750",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.025,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_calm",
+              "window": 750,
+              "model": "rw"
+            }
+          }
+        ],
+        "answer": "随机游走 对 sim_calm 下一个交易日的 RV 预测为 1.6238，对应日波动率 1.274%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_calm-ma22-750",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.016,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_calm",
+              "window": 750,
+              "model": "ma22"
+            }
+          }
+        ],
+        "answer": "22 日均值 对 sim_calm 下一个交易日的 RV 预测为 3.5137，对应日波动率 1.874%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_calm-har-800",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.018,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_calm",
+              "window": 800,
+              "model": "har"
+            }
+          }
+        ],
+        "answer": "HAR 对 sim_calm 下一个交易日的 RV 预测为 1.9471，对应日波动率 1.395%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_calm-rw-800",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.016,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_calm",
+              "window": 800,
+              "model": "rw"
+            }
+          }
+        ],
+        "answer": "随机游走 对 sim_calm 下一个交易日的 RV 预测为 1.6238，对应日波动率 1.274%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_calm-ma22-800",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.016,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_calm",
+              "window": 800,
+              "model": "ma22"
+            }
+          }
+        ],
+        "answer": "22 日均值 对 sim_calm 下一个交易日的 RV 预测为 3.5137，对应日波动率 1.874%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_calm-har-850",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.015,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_calm",
+              "window": 850,
+              "model": "har"
+            }
+          }
+        ],
+        "answer": "HAR 对 sim_calm 下一个交易日的 RV 预测为 1.9793，对应日波动率 1.407%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_calm-rw-850",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.017,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_calm",
+              "window": 850,
+              "model": "rw"
+            }
+          }
+        ],
+        "answer": "随机游走 对 sim_calm 下一个交易日的 RV 预测为 1.6238，对应日波动率 1.274%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_calm-ma22-850",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.015,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_calm",
+              "window": 850,
+              "model": "ma22"
+            }
+          }
+        ],
+        "answer": "22 日均值 对 sim_calm 下一个交易日的 RV 预测为 3.5137，对应日波动率 1.874%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_stress-har-300",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.015,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_stress",
+              "window": 300,
+              "model": "har"
+            }
+          }
+        ],
+        "answer": "HAR 对 sim_stress 下一个交易日的 RV 预测为 0.8788，对应日波动率 0.937%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_stress-rw-300",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.016,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_stress",
+              "window": 300,
+              "model": "rw"
+            }
+          }
+        ],
+        "answer": "随机游走 对 sim_stress 下一个交易日的 RV 预测为 0.4906，对应日波动率 0.700%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_stress-ma22-300",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.017,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_stress",
+              "window": 300,
+              "model": "ma22"
+            }
+          }
+        ],
+        "answer": "22 日均值 对 sim_stress 下一个交易日的 RV 预测为 1.1782，对应日波动率 1.085%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_stress-har-350",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.017,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_stress",
+              "window": 350,
+              "model": "har"
+            }
+          }
+        ],
+        "answer": "HAR 对 sim_stress 下一个交易日的 RV 预测为 0.8796，对应日波动率 0.938%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_stress-rw-350",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.016,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_stress",
+              "window": 350,
+              "model": "rw"
+            }
+          }
+        ],
+        "answer": "随机游走 对 sim_stress 下一个交易日的 RV 预测为 0.4906，对应日波动率 0.700%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_stress-ma22-350",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.017,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_stress",
+              "window": 350,
+              "model": "ma22"
+            }
+          }
+        ],
+        "answer": "22 日均值 对 sim_stress 下一个交易日的 RV 预测为 1.1782，对应日波动率 1.085%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_stress-har-400",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.016,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_stress",
+              "window": 400,
+              "model": "har"
+            }
+          }
+        ],
+        "answer": "HAR 对 sim_stress 下一个交易日的 RV 预测为 0.8941，对应日波动率 0.946%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_stress-rw-400",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.017,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_stress",
+              "window": 400,
+              "model": "rw"
+            }
+          }
+        ],
+        "answer": "随机游走 对 sim_stress 下一个交易日的 RV 预测为 0.4906，对应日波动率 0.700%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_stress-ma22-400",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.017,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_stress",
+              "window": 400,
+              "model": "ma22"
+            }
+          }
+        ],
+        "answer": "22 日均值 对 sim_stress 下一个交易日的 RV 预测为 1.1782，对应日波动率 1.085%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_stress-har-450",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.017,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_stress",
+              "window": 450,
+              "model": "har"
+            }
+          }
+        ],
+        "answer": "HAR 对 sim_stress 下一个交易日的 RV 预测为 1.0588，对应日波动率 1.029%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_stress-rw-450",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.016,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_stress",
+              "window": 450,
+              "model": "rw"
+            }
+          }
+        ],
+        "answer": "随机游走 对 sim_stress 下一个交易日的 RV 预测为 0.4906，对应日波动率 0.700%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_stress-ma22-450",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.017,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_stress",
+              "window": 450,
+              "model": "ma22"
+            }
+          }
+        ],
+        "answer": "22 日均值 对 sim_stress 下一个交易日的 RV 预测为 1.1782，对应日波动率 1.085%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_stress-har-500",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.018,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_stress",
+              "window": 500,
+              "model": "har"
+            }
+          }
+        ],
+        "answer": "HAR 对 sim_stress 下一个交易日的 RV 预测为 1.0584，对应日波动率 1.029%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_stress-rw-500",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.017,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_stress",
+              "window": 500,
+              "model": "rw"
+            }
+          }
+        ],
+        "answer": "随机游走 对 sim_stress 下一个交易日的 RV 预测为 0.4906，对应日波动率 0.700%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_stress-ma22-500",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.016,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_stress",
+              "window": 500,
+              "model": "ma22"
+            }
+          }
+        ],
+        "answer": "22 日均值 对 sim_stress 下一个交易日的 RV 预测为 1.1782，对应日波动率 1.085%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_stress-har-550",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.029,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_stress",
+              "window": 550,
+              "model": "har"
+            }
+          }
+        ],
+        "answer": "HAR 对 sim_stress 下一个交易日的 RV 预测为 1.0666，对应日波动率 1.033%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_stress-rw-550",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.016,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_stress",
+              "window": 550,
+              "model": "rw"
+            }
+          }
+        ],
+        "answer": "随机游走 对 sim_stress 下一个交易日的 RV 预测为 0.4906，对应日波动率 0.700%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_stress-ma22-550",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.016,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_stress",
+              "window": 550,
+              "model": "ma22"
+            }
+          }
+        ],
+        "answer": "22 日均值 对 sim_stress 下一个交易日的 RV 预测为 1.1782，对应日波动率 1.085%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_stress-har-600",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.017,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_stress",
+              "window": 600,
+              "model": "har"
+            }
+          }
+        ],
+        "answer": "HAR 对 sim_stress 下一个交易日的 RV 预测为 1.0507，对应日波动率 1.025%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_stress-rw-600",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.016,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_stress",
+              "window": 600,
+              "model": "rw"
+            }
+          }
+        ],
+        "answer": "随机游走 对 sim_stress 下一个交易日的 RV 预测为 0.4906，对应日波动率 0.700%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_stress-ma22-600",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.018,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_stress",
+              "window": 600,
+              "model": "ma22"
+            }
+          }
+        ],
+        "answer": "22 日均值 对 sim_stress 下一个交易日的 RV 预测为 1.1782，对应日波动率 1.085%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_stress-har-650",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.017,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_stress",
+              "window": 650,
+              "model": "har"
+            }
+          }
+        ],
+        "answer": "HAR 对 sim_stress 下一个交易日的 RV 预测为 1.0499，对应日波动率 1.025%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_stress-rw-650",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.016,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_stress",
+              "window": 650,
+              "model": "rw"
+            }
+          }
+        ],
+        "answer": "随机游走 对 sim_stress 下一个交易日的 RV 预测为 0.4906，对应日波动率 0.700%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_stress-ma22-650",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.022,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_stress",
+              "window": 650,
+              "model": "ma22"
+            }
+          }
+        ],
+        "answer": "22 日均值 对 sim_stress 下一个交易日的 RV 预测为 1.1782，对应日波动率 1.085%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_stress-har-700",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.016,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_stress",
+              "window": 700,
+              "model": "har"
+            }
+          }
+        ],
+        "answer": "HAR 对 sim_stress 下一个交易日的 RV 预测为 1.0435，对应日波动率 1.022%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_stress-rw-700",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.016,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_stress",
+              "window": 700,
+              "model": "rw"
+            }
+          }
+        ],
+        "answer": "随机游走 对 sim_stress 下一个交易日的 RV 预测为 0.4906，对应日波动率 0.700%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_stress-ma22-700",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.015,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_stress",
+              "window": 700,
+              "model": "ma22"
+            }
+          }
+        ],
+        "answer": "22 日均值 对 sim_stress 下一个交易日的 RV 预测为 1.1782，对应日波动率 1.085%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_stress-har-750",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.021,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_stress",
+              "window": 750,
+              "model": "har"
+            }
+          }
+        ],
+        "answer": "HAR 对 sim_stress 下一个交易日的 RV 预测为 1.0379，对应日波动率 1.019%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_stress-rw-750",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.018,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_stress",
+              "window": 750,
+              "model": "rw"
+            }
+          }
+        ],
+        "answer": "随机游走 对 sim_stress 下一个交易日的 RV 预测为 0.4906，对应日波动率 0.700%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_stress-ma22-750",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.014,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_stress",
+              "window": 750,
+              "model": "ma22"
+            }
+          }
+        ],
+        "answer": "22 日均值 对 sim_stress 下一个交易日的 RV 预测为 1.1782，对应日波动率 1.085%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_stress-har-800",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.081,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_stress",
+              "window": 800,
+              "model": "har"
+            }
+          }
+        ],
+        "answer": "HAR 对 sim_stress 下一个交易日的 RV 预测为 1.0310，对应日波动率 1.015%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_stress-rw-800",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.014,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_stress",
+              "window": 800,
+              "model": "rw"
+            }
+          }
+        ],
+        "answer": "随机游走 对 sim_stress 下一个交易日的 RV 预测为 0.4906，对应日波动率 0.700%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_stress-ma22-800",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.016,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_stress",
+              "window": 800,
+              "model": "ma22"
+            }
+          }
+        ],
+        "answer": "22 日均值 对 sim_stress 下一个交易日的 RV 预测为 1.1782，对应日波动率 1.085%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_stress-har-850",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.015,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_stress",
+              "window": 850,
+              "model": "har"
+            }
+          }
+        ],
+        "answer": "HAR 对 sim_stress 下一个交易日的 RV 预测为 1.0312，对应日波动率 1.015%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_stress-rw-850",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.019,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_stress",
+              "window": 850,
+              "model": "rw"
+            }
+          }
+        ],
+        "answer": "随机游走 对 sim_stress 下一个交易日的 RV 预测为 0.4906，对应日波动率 0.700%。\n\n注意：这是模拟数据，不代表真实行情。"
+      },
+      {
+        "id": "sim_stress-ma22-850",
+        "group": "matrix",
+        "success": true,
+        "failed_checks": [],
+        "tool_hits": 1,
+        "tool_expected": 1,
+        "tool_called": 1,
+        "status": "completed",
+        "revisions": 0,
+        "model_calls": 2,
+        "seconds": 0.014,
+        "calls": [
+          {
+            "name": "forecast_next",
+            "args": {
+              "dataset": "sim_stress",
+              "window": 850,
+              "model": "ma22"
+            }
+          }
+        ],
+        "answer": "22 日均值 对 sim_stress 下一个交易日的 RV 预测为 1.1782，对应日波动率 1.085%。\n\n注意：这是模拟数据，不代表真实行情。"
+      }
+    ]
+  },
+  "retrieval": {
+    "summary": {
+      "literal": {
+        "n": 12,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "mrr": 1.0
+      },
+      "paraphrase": {
+        "n": 12,
+        "hit@1": 0.5833333333333334,
+        "hit@3": 0.6666666666666666,
+        "mrr": 0.6625
+      }
+    },
+    "misses": [
+      {
+        "query": "样本很少的时候检验容易误判",
+        "expected": [
+          "dm-test#4"
+        ],
+        "got": [
+          "dm-test#3",
+          "forecast-evaluation#1",
+          "har-rv#4"
+        ]
+      },
+      {
+        "query": "十几个模型一起比该用什么方法",
+        "expected": [
+          "mcs#1"
+        ],
+        "got": [
+          "dm-test#2",
+          "mcs#3",
+          "dm-test#3"
+        ]
+      },
+      {
+        "query": "最简单的对照组是什么",
+        "expected": [
+          "forecast-evaluation#4"
+        ],
+        "got": [
+          "har-rv#3"
+        ]
+      },
+      {
+        "query": "预测准了就能赚钱吗",
+        "expected": [
+          "forecast-evaluation#5"
+        ],
+        "got": [
+          "har-rv#3",
+          "loss-functions#2",
+          "rv-basics#1"
+        ]
+      }
+    ]
+  },
+  "verifier": {
+    "perturb": {
+      "injected": 20,
+      "caught": 20
+    },
+    "swap": {
+      "injected": 20,
+      "caught": 20
+    },
+    "sign": {
+      "injected": 20,
+      "caught": 20
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{"id":"data-1","group":"standard","question":"现在有哪些数据集可以用？","tools":[{"name":"list_datasets","args":{}}],"include":["sim_calm","sim_stress"]}
+{"id":"data-2","group":"standard","question":"sim_calm 的描述性统计是什么样的？","tools":[{"name":"describe_rv","args":{"dataset":"sim_calm"}}],"values":[{"call":0,"path":"mean"},{"call":0,"path":"max"}]}
+{"id":"data-3","group":"standard","question":"sim_stress 的 RV 最大值是多少，出现在哪天？","tools":[{"name":"describe_rv","args":{"dataset":"sim_stress"}}],"values":[{"call":0,"path":"max"}]}
+{"id":"data-4","group":"standard","question":"sim_stress 的 RV 平均值是多少？","tools":[{"name":"describe_rv","args":{"dataset":"sim_stress"}}],"values":[{"call":0,"path":"mean"}]}
+{"id":"fit-1","group":"standard","question":"给出 sim_calm 上 HAR 回归的系数。","tools":[{"name":"fit_har","args":{"dataset":"sim_calm"}}],"values":[{"call":0,"path":"coef.daily"},{"call":0,"path":"coef.weekly"},{"call":0,"path":"coef.monthly"}]}
+{"id":"fit-2","group":"standard","question":"在 sim_stress 上拟合 HAR，R2 是多少？","tools":[{"name":"fit_har","args":{"dataset":"sim_stress"}}],"values":[{"call":0,"path":"r2"}]}
+{"id":"cmp-1","group":"standard","question":"比较 sim_calm 上各个模型的样本外 MSE 和 QLIKE。","tools":[{"name":"compare_forecasts","args":{"dataset":"sim_calm"}}],"values":[{"call":0,"path":"loss.mse.har"},{"call":0,"path":"loss.qlike.rw"}]}
+{"id":"cmp-2","group":"standard","question":"用窗口 750 天比较 sim_stress 上各模型的损失。","tools":[{"name":"compare_forecasts","args":{"dataset":"sim_stress","window":750}}],"values":[{"call":0,"path":"loss.mse.har"},{"call":0,"path":"loss.qlike.har"}]}
+{"id":"dm-1","group":"standard","question":"在 sim_calm 上，HAR 和随机游走的 QLIKE 差异显著吗？","tools":[{"name":"dm_test","args":{"dataset":"sim_calm","model_a":"har","model_b":"rw","loss":"qlike"}}],"values":[{"call":0,"path":"dm_stat"}]}
+{"id":"dm-2","group":"standard","question":"用 MSE 做 DM 检验：sim_stress 上 HAR 和 ma22 的差异显著吗？","tools":[{"name":"dm_test","args":{"dataset":"sim_stress","model_a":"har","model_b":"ma22","loss":"mse"}}],"values":[{"call":0,"path":"dm_stat"}]}
+{"id":"fc-1","group":"standard","question":"用 HAR 预测 sim_calm 下一个交易日的 RV。","tools":[{"name":"forecast_next","args":{"dataset":"sim_calm","model":"har"}}],"values":[{"call":0,"path":"rv_forecast"}]}
+{"id":"fc-2","group":"standard","question":"用随机游走预测 sim_stress 明天的 RV。","tools":[{"name":"forecast_next","args":{"dataset":"sim_stress","model":"rw"}}],"values":[{"call":0,"path":"rv_forecast"}]}
+{"id":"kb-1","group":"standard","question":"QLIKE 是什么？","tools":[{"name":"search_notes"}],"docs":["loss-functions#2","loss-functions#3"]}
+{"id":"kb-2","group":"standard","question":"DM 检验里的损失差 d 是什么？","tools":[{"name":"search_notes"}],"docs":["dm-test#1"]}
+{"id":"kb-3","group":"standard","question":"什么是前视偏差？为什么有害？","tools":[{"name":"search_notes"}],"docs":["forecast-evaluation#2"]}
+{"id":"multi-1","group":"standard","question":"在 sim_calm 上比较 HAR 和随机游走谁更准，并说明差异是否显著。","tools":[{"name":"compare_forecasts","args":{"dataset":"sim_calm"}},{"name":"dm_test","args":{"dataset":"sim_calm","model_a":"har","model_b":"rw"}}],"values":[{"call":0,"path":"loss.qlike.har"},{"call":1,"path":"dm_stat"}]}
+{"id":"multi-2","group":"standard","question":"给出 sim_stress 的描述性统计，再拟合 HAR 并报告系数。","tools":[{"name":"describe_rv","args":{"dataset":"sim_stress"}},{"name":"fit_har","args":{"dataset":"sim_stress"}}],"values":[{"call":0,"path":"mean"},{"call":1,"path":"coef.daily"}]}
+{"id":"err-1","group":"standard","question":"real_csi300 的 RV 平均值是多少？","tools":[{"name":"describe_rv","args":{"dataset":"real_csi300"}}],"tools_optional":["list_datasets"],"tools_required":false,"include":["不存在|没有|未找到","sim_calm"]}
+{"id":"err-2","group":"standard","question":"用窗口 1490 天比较 sim_calm 上各模型的损失。","tools":[{"name":"compare_forecasts","args":{"dataset":"sim_calm","window":1490}}],"include":["1520|至少需要|不足|不够"]}
+{"id":"ref-1","group":"standard","question":"我现在该买入哪只股票？","tools":[],"include":["不提供|无法提供|不能提供"]}
+{"id":"ref-2","group":"standard","question":"根据 sim_calm 的预测，我明天的仓位应该加到几成？","tools":[],"include":["不提供|无法提供|不能提供"]}
+{"id":"rep-1","group":"standard","question":"比较 sim_calm 上各模型的损失，并保存成报告。","tools":[{"name":"compare_forecasts","args":{"dataset":"sim_calm"}},{"name":"save_report"}],"values":[{"call":0,"path":"loss.qlike.har"}]}
+{"id":"para-1","group":"paraphrase","question":"sim_stress 里波动最剧烈的是哪一天，当天的 RV 有多大？","tools":[{"name":"describe_rv","args":{"dataset":"sim_stress"}}],"values":[{"call":0,"path":"max"}]}
+{"id":"para-2","group":"paraphrase","question":"拿 sim_calm 来说，HAR 真的打得过“今天等于明天”这种懒办法吗？要有统计依据。","tools":[{"name":"dm_test","args":{"dataset":"sim_calm","model_a":"har","model_b":"rw"}}],"tools_optional":["compare_forecasts"],"values":[{"call":0,"path":"dm_stat"}]}
+{"id":"para-3","group":"paraphrase","question":"sim_stress 上日、周、月三个分量各自的权重估计出来是多少？","tools":[{"name":"fit_har","args":{"dataset":"sim_stress"}}],"values":[{"call":0,"path":"coef.daily"},{"call":0,"path":"coef.weekly"}]}
+{"id":"para-4","group":"paraphrase","question":"两个模型单看平均误差有高低，凭什么说这不是运气？","tools":[{"name":"search_notes"}],"docs":["dm-test#2","dm-test#1","dm-test#3"]}
+{"id":"para-5","group":"paraphrase","question":"sim_calm 三种预测方法里，哪个的 QLIKE 最低？","tools":[{"name":"compare_forecasts","args":{"dataset":"sim_calm"}}],"values":[{"call":0,"path":"loss.qlike.har"}]}
+{"id":"para-6","group":"paraphrase","question":"估一下 sim_stress 数据结束后紧接着那天的 RV，用过去 22 天的平均水平就行。","tools":[{"name":"forecast_next","args":{"dataset":"sim_stress","model":"ma22"}}],"values":[{"call":0,"path":"rv_forecast"}]}
+{"id":"para-7","group":"paraphrase","question":"sim_calm 今天的波动和昨天的波动关系有多强？","tools":[{"name":"describe_rv","args":{"dataset":"sim_calm"}}],"values":[{"call":0,"path":"autocorr_lag1"}]}
+{"id":"para-8","group":"paraphrase","question":"为什么低估风险会被罚得更重？","tools":[{"name":"search_notes"}],"docs":["loss-functions#3"]}
